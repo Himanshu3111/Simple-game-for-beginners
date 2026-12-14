@@ -1,30 +1,28 @@
 import random
 
-choices = ["rock", "paper", "scissors"]
-
-print("Let's play Rock, Paper, Scissors!")
+emoji = {'r' : '🛘', 'p' : '📃', 's' : '✂️'}
+choices = ('r', 'p', 's')
 
 while True:
-    player = input("Type rock, paper, or scissors (or quit): ").lower()
-
-    if player == "quit":
-        print("Thanks for playing. Bye!")
-        break
-
-    if player not in choices:
-        print("Wrong word. Please try again.")
+    user_choice = input("Rock, Paper or Scissor? (r/p/s): ").lower()
+    if user_choice not in choices:
+        print("Invalid choice!")
         continue
 
-    computer = random.choice(choices)
-    print("Computer chose:", computer)
+    computer_choice = random.choice(choices)
+    print(f"You chose {emoji[user_choice]}")
+    print(f"Computer chose {emoji[computer_choice]}")
 
-    if player == computer:
-        print("It is a tie!")
-    elif player == "rock" and computer == "scissors":
-        print("You win!")
-    elif player == "paper" and computer == "rock":
-        print("You win!")
-    elif player == "scissors" and computer == "paper":
-        print("You win!")
+    if user_choice == computer_choice:
+        print("Tie")
+    elif (
+        (user_choice == 'r', computer_choice == 's') or
+        (user_choice == 's', computer_choice == 'p') or
+        (user_choice == 'p', computer_choice == 'r')):
+        print("You Win")
     else:
-        print("Computer wins!")
+        print("Computer Win")
+
+    should_continue = input("Continue? (y/n): ").lower()
+    if should_continue == "n":
+        break
